@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar
+from typing import Generic, Iterator, TypeVar
 
 T = TypeVar("T")
 
@@ -59,7 +59,7 @@ class Stack(Generic[T]):
     def __bool__(self) -> bool:
         return not self.is_empty()
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[T]:
         """Iterate from top to bottom."""
         return reversed(self._items)
 
