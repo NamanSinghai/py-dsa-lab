@@ -20,7 +20,8 @@ A hands-on Python laboratory for implementing data structures and algorithms fro
 | Singly linked list | Node-based | Implemented |
 | Doubly linked list | Head/tail with bidirectional links | Implemented |
 | Circular linked list | Tail reference with circular next links | Implemented |
-| Deque | — | Planned |
+| Deque | Doubly-linked-node-backed | Implemented |
+| Circular-array queue | Dynamically resizing ring buffer | Implemented |
 
 Trees, hashing, graphs, and algorithms will follow in later milestones.
 
@@ -44,7 +45,9 @@ On Windows PowerShell, activate the environment with:
 
 ```python
 from dsa.linear import (
+    CircularArrayQueue,
     CircularLinkedList,
+    Deque,
     DoublyLinkedList,
     LinkedList,
     Queue,
@@ -70,6 +73,15 @@ print(list(reversed(doubly)))  # [3, 2, 1]
 
 circular = CircularLinkedList[int]([1, 2, 3])
 print(list(circular))  # [1, 2, 3]
+
+deque = Deque[int]([2, 3])
+deque.appendleft(1)
+print(deque.popleft())  # 1
+
+ring_queue = CircularArrayQueue[int](initial_capacity=2)
+ring_queue.enqueue(10)
+ring_queue.enqueue(20)
+print(ring_queue.dequeue())  # 10
 ```
 
 ## Run tests
@@ -90,7 +102,7 @@ pytest
 
 - [x] Project packaging and initial linear structures
 - [x] Doubly and circular linked lists
-- [ ] Deque and circular-array queue
+- [x] Deque and circular-array queue
 - [ ] Trees, heaps, and tries
 - [ ] Hash tables
 - [ ] Graph representations and traversals
