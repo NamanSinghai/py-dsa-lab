@@ -18,8 +18,8 @@ A hands-on Python laboratory for implementing data structures and algorithms fro
 | Stack | Dynamic-array-backed | Implemented |
 | Queue | Singly-linked-node-backed | Implemented |
 | Singly linked list | Node-based | Implemented |
-| Doubly linked list | — | Planned |
-| Circular linked list | — | Planned |
+| Doubly linked list | Head/tail with bidirectional links | Implemented |
+| Circular linked list | Tail reference with circular next links | Implemented |
 | Deque | — | Planned |
 
 Trees, hashing, graphs, and algorithms will follow in later milestones.
@@ -43,7 +43,13 @@ On Windows PowerShell, activate the environment with:
 ## Quick start
 
 ```python
-from dsa.linear import LinkedList, Queue, Stack
+from dsa.linear import (
+    CircularLinkedList,
+    DoublyLinkedList,
+    LinkedList,
+    Queue,
+    Stack,
+)
 
 stack = Stack[int]()
 stack.push(10)
@@ -55,11 +61,15 @@ queue.enqueue("first")
 queue.enqueue("second")
 print(queue.dequeue())  # first
 
-linked_list = LinkedList[int]()
-linked_list.append(10)
-linked_list.append(20)
+linked_list = LinkedList[int]([10, 20])
 linked_list.prepend(5)
 print(list(linked_list))  # [5, 10, 20]
+
+doubly = DoublyLinkedList[int]([1, 2, 3])
+print(list(reversed(doubly)))  # [3, 2, 1]
+
+circular = CircularLinkedList[int]([1, 2, 3])
+print(list(circular))  # [1, 2, 3]
 ```
 
 ## Run tests
@@ -72,14 +82,14 @@ pytest
 
 - Public operations have type hints and docstrings.
 - Empty-container operations raise `IndexError`.
-- Iteration follows insertion order.
+- Iteration follows insertion order; circular iteration is bounded by the stored size.
 - Each implementation documents its expected complexity.
 - Tests cover normal behavior, boundaries, and error cases.
 
 ## Roadmap
 
 - [x] Project packaging and initial linear structures
-- [ ] Doubly and circular linked lists
+- [x] Doubly and circular linked lists
 - [ ] Deque and circular-array queue
 - [ ] Trees, heaps, and tries
 - [ ] Hash tables
