@@ -98,13 +98,13 @@ class CircularLinkedList(Generic[T]):
             self._size -= 1
             return head.value
         previous = self._node_at(index - 1)
-        removed = previous.next
-        assert removed is not None
-        previous.next = removed.next
-        if removed is self._tail:
+        candidate = previous.next
+        assert candidate is not None
+        previous.next = candidate.next
+        if candidate is self._tail:
             self._tail = previous
         self._size -= 1
-        return removed.value
+        return candidate.value
 
     def find(self, value: T) -> int:
         """Return the first index of value, or -1 when absent."""
