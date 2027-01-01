@@ -125,7 +125,7 @@ class LinkedList(Generic[T]):
     def _node_at(self, index: int) -> _Node[T]:
         if index < 0 or index >= self._size:
             raise IndexError("linked list index out of range")
-        current = self._head
+        current: _Node[T] | None = self._head
         for _ in range(index):
             assert current is not None
             current = current.next
