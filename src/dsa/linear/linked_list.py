@@ -84,13 +84,13 @@ class LinkedList(Generic[T]):
             return removed.value
 
         previous = self._node_at(index - 1)
-        removed = previous.next
-        assert removed is not None
-        previous.next = removed.next
+        candidate = previous.next
+        assert candidate is not None
+        previous.next = candidate.next
         self._size -= 1
-        if removed is self._tail:
+        if candidate is self._tail:
             self._tail = previous
-        return removed.value
+        return candidate.value
 
     def find(self, value: T) -> int:
         """Return the first index of value, or -1 when absent."""
