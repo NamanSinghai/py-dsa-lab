@@ -122,7 +122,7 @@ print(avl.inorder())  # [10, 20, 30]
 | Structure | Implementation | Status |
 |---|---|---|
 | Graph | Adjacency-list; directed/undirected; weighted/unweighted | Implemented |
-| Graph traversal | Breadth-first search (BFS) and depth-first search (DFS) | Implemented |
+| Graph traversal | Breadth-first search (BFS) and depth-first search (DFS) | Implemented |\n| Cycle detection | DFS-based directed and undirected cycle detection | Implemented |
 
 ```python
 from dsa.graphs import Graph
@@ -134,7 +134,7 @@ graph.add_edge("B", "D")
 
 print(graph.bfs("A"))  # ["A", "B", "C", "D"]
 print(graph.dfs("A"))  # ["A", "B", "D", "C"]
-print(graph.has_path("A", "D"))  # True
+print(graph.has_path("A", "D"))  # True\n\nfrom dsa.graphs import has_cycle\n\nprint(has_cycle(graph))  # False
 
 weighted = Graph[str](directed=True, weighted=True)
 weighted.add_edge("start", "finish", 3.5)
@@ -165,7 +165,7 @@ pytest
 - [x] Binary trees, BSTs, AVL trees, heaps, and priority queues
 - [ ] Tries
 - [ ] Hash tables
-- [x] Adjacency-list graphs, BFS, DFS, and reachability
+- [x] Adjacency-list graphs, BFS, DFS, reachability, and cycle detection
 - [ ] Searching, sorting, and other algorithms
 - [ ] Benchmarks, diagrams, and expanded documentation
 
