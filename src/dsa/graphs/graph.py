@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from collections import deque
+from collections.abc import Iterator
 from numbers import Real
 from typing import Generic, Hashable, TypeVar
 
@@ -191,7 +192,7 @@ class Graph(Generic[V]):
     def __contains__(self, vertex: object) -> bool:
         return vertex in self._adjacency
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[V]:
         """Iterate over vertices in insertion order."""
         return iter(self._adjacency)
 
