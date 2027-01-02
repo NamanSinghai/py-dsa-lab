@@ -122,10 +122,11 @@ print(avl.inorder())  # [10, 20, 30]
 | Structure | Implementation | Status |
 |---|---|---|
 | Graph | Adjacency-list; directed/undirected; weighted/unweighted | Implemented |
-| Graph traversal | Breadth-first search (BFS) and depth-first search (DFS) | Implemented |\n| Cycle detection | DFS-based directed and undirected cycle detection | Implemented |
+| Graph traversal | Breadth-first search (BFS) and depth-first search (DFS) | Implemented |
+| Cycle detection | DFS-based directed and undirected cycle detection | Implemented |
 
 ```python
-from dsa.graphs import Graph
+from dsa.graphs import Graph, has_cycle
 
 graph = Graph[str](directed=False)
 graph.add_edge("A", "B")
@@ -134,7 +135,9 @@ graph.add_edge("B", "D")
 
 print(graph.bfs("A"))  # ["A", "B", "C", "D"]
 print(graph.dfs("A"))  # ["A", "B", "D", "C"]
-print(graph.has_path("A", "D"))  # True\n\nfrom dsa.graphs import has_cycle\n\nprint(has_cycle(graph))  # False
+print(graph.has_path("A", "D"))  # True
+
+print(has_cycle(graph))  # False
 
 weighted = Graph[str](directed=True, weighted=True)
 weighted.add_edge("start", "finish", 3.5)
