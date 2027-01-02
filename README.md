@@ -18,11 +18,22 @@ A hands-on Python laboratory for implementing data structures and algorithms fro
 | Stack | Dynamic-array-backed | Implemented |
 | Queue | Singly-linked-node-backed | Implemented |
 | Singly linked list | Node-based | Implemented |
-| Doubly linked list | — | Planned |
-| Circular linked list | — | Planned |
-| Deque | — | Planned |
+| Doubly linked list | Head/tail with bidirectional links | Implemented |
+| Circular linked list | Tail reference with circular next links | Implemented |
+| Deque | Doubly-linked-node-backed | Implemented |
+| Circular-array queue | Dynamically resizing ring buffer | Implemented |
 
-Trees, hashing, graphs, and algorithms will follow in later milestones.
+### Trees and heaps
+
+| Structure | Implementation | Status |
+|---|---|---|
+| Binary tree | Explicit nodes; preorder, inorder, postorder, and level-order traversals | Implemented |
+| Binary search tree | Node-based; duplicate values ignored | Implemented |
+| AVL tree | Self-balancing BST with single and double rotations | Implemented |
+| Binary heap | Array-backed min-heap and max-heap | Implemented |
+| Priority queue | Min-priority queue backed by a binary heap | Implemented |
+
+Tree structures and heaps are implemented. Tries, hash tables, graphs, and algorithms are planned for later milestones.
 
 ## Installation
 
@@ -43,7 +54,23 @@ On Windows PowerShell, activate the environment with:
 ## Quick start
 
 ```python
-from dsa.linear import LinkedList, Queue, Stack
+from dsa.linear import (
+    CircularArrayQueue,
+    CircularLinkedList,
+    Deque,
+    DoublyLinkedList,
+    LinkedList,
+    Queue,
+    Stack,
+)
+from dsa.trees import (
+    AVLTree,
+    BinaryHeap,
+    BinarySearchTree,
+    BinaryTree,
+    BinaryTreeNode,
+    PriorityQueue,
+)
 
 stack = Stack[int]()
 stack.push(10)
@@ -55,11 +82,39 @@ queue.enqueue("first")
 queue.enqueue("second")
 print(queue.dequeue())  # first
 
-linked_list = LinkedList[int]()
-linked_list.append(10)
-linked_list.append(20)
+linked_list = LinkedList[int]([10, 20])
 linked_list.prepend(5)
 print(list(linked_list))  # [5, 10, 20]
+
+doubly = DoublyLinkedList[int]([1, 2, 3])
+print(list(reversed(doubly)))  # [3, 2, 1]
+
+circular = CircularLinkedList[int]([1, 2, 3])
+print(list(circular))  # [1, 2, 3]
+
+deque = Deque[int]([2, 3])
+deque.appendleft(1)
+print(deque.popleft())  # 1
+
+ring_queue = CircularArrayQueue[int](initial_capacity=2)
+ring_queue.enqueue(10)
+ring_queue.enqueue(20)
+print(ring_queue.dequeue())  # 10
+
+bst = BinarySearchTree[int]([10, 5, 15])
+print(bst.inorder())  # [5, 10, 15]
+
+heap = BinaryHeap[int]([5, 2, 8])
+print(heap.pop())  # 2
+
+priority_queue = PriorityQueue[int]([5, 2, 8])
+print(priority_queue.dequeue())  # 2
+
+tree = BinaryTree(BinaryTreeNode(1, BinaryTreeNode(2), BinaryTreeNode(3)))
+print(tree.preorder())  # [1, 2, 3]
+
+avl = AVLTree[int]([30, 20, 10])
+print(avl.inorder())  # [10, 20, 30]
 ```
 
 ## Run tests
@@ -71,17 +126,20 @@ pytest
 ## Design conventions
 
 - Public operations have type hints and docstrings.
-- Empty-container operations raise `IndexError`.
-- Iteration follows insertion order.
+- Empty-container operations raise IndexError.
+- Iteration follows insertion order where the structure has a linear iteration order; tree traversal methods document their traversal order.
+- Circular linked-list iteration is bounded by the stored size.
 - Each implementation documents its expected complexity.
 - Tests cover normal behavior, boundaries, and error cases.
+- Tree node types are public only where they are part of the intended construction API (currently, BinaryTreeNode).
 
 ## Roadmap
 
 - [x] Project packaging and initial linear structures
-- [ ] Doubly and circular linked lists
-- [ ] Deque and circular-array queue
-- [ ] Trees, heaps, and tries
+- [x] Doubly and circular linked lists
+- [x] Deque and circular-array queue
+- [x] Binary trees, BSTs, AVL trees, heaps, and priority queues
+- [ ] Tries
 - [ ] Hash tables
 - [ ] Graph representations and traversals
 - [ ] Searching, sorting, and other algorithms
