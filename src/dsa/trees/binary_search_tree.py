@@ -6,7 +6,9 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from typing import Generic, TypeVar
 
-T = TypeVar("T")
+from dsa._typing import SupportsOrdering
+
+T = TypeVar("T", bound=SupportsOrdering)
 
 
 @dataclass
