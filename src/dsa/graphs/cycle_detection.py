@@ -65,7 +65,7 @@ def has_undirected_cycle(graph: Graph[V]) -> bool:
                     visited.add(neighbor)
                     parent[neighbor] = vertex
                     stack.append(neighbor)
-                elif neighbor != parent.get(vertex):
+                elif vertex not in parent or neighbor != parent[vertex]:
                     return True
     return False
 
