@@ -1,9 +1,9 @@
 """Tree-based data structures implemented from scratch."""
 
-from dsa.trees.avl_tree import AVLTree
-from dsa.trees.binary_heap import BinaryHeap, PriorityQueue
-from dsa.trees.binary_search_tree import BinarySearchTree
-from dsa.trees.binary_tree import BinaryTree, BinaryTreeNode
+from .avl_tree import AVLTree
+from .binary_heap import BinaryHeap, PriorityQueue
+from .binary_search_tree import BinarySearchTree
+from .binary_tree import BinaryTree, BinaryTreeNode
 
 __all__ = [
     "AVLTree",
