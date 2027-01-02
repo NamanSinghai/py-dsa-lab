@@ -5,7 +5,9 @@ from __future__ import annotations
 from collections.abc import Iterable, Iterator
 from typing import Generic, TypeVar
 
-T = TypeVar("T")
+from dsa._typing import SupportsOrdering
+
+T = TypeVar("T", bound=SupportsOrdering)
 
 
 class BinaryHeap(Generic[T]):
