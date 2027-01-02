@@ -115,8 +115,14 @@ class TestGraphTraversal:
         graph = self.sample_graph()
         assert graph.has_path("A", "F")
         assert graph.has_path("A", "A")
-        assert not graph.has_path("F", "A")
+        assert graph.has_path("F", "A")
         assert not graph.has_path("A", "isolated")
+
+    def test_path_existence_respects_edge_direction(self) -> None:
+        graph: Graph[str] = Graph(directed=True)
+        graph.add_edge("A", "B")
+        assert graph.has_path("A", "B")
+        assert not graph.has_path("B", "A")
 
     def test_traversals_reject_missing_start(self) -> None:
         graph: Graph[str] = Graph()
