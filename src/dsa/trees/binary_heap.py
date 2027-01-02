@@ -25,7 +25,9 @@ class BinaryHeap(Generic[T]):
             parent = (index - 1) // 2
             if not self._higher_priority(self._data[index], self._data[parent]):
                 break
-            self._data[index], self._data[parent] = (\n                self._data[parent], self._data[index]\n            )
+            self._data[index], self._data[parent] = (
+                self._data[parent], self._data[index]
+            )
             index = parent
 
     def _sift_down(self, index: int) -> None:
@@ -34,9 +36,13 @@ class BinaryHeap(Generic[T]):
             left = 2 * index + 1
             right = left + 1
             best = index
-            if left < size and self._higher_priority(\n                self._data[left], self._data[best]\n            ):
+            if left < size and self._higher_priority(
+                self._data[left], self._data[best]
+            ):
                 best = left
-            if right < size and self._higher_priority(\n                self._data[right], self._data[best]\n            ):
+            if right < size and self._higher_priority(
+                self._data[right], self._data[best]
+            ):
                 best = right
             if best == index:
                 return
