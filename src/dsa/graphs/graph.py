@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import math
 from collections import deque
-from collections.abc import Iterator
+from collections.abc import Hashable, Iterator
 from numbers import Real
-from typing import Generic, Hashable, TypeVar
+from typing import Generic, TypeVar
 
 V = TypeVar("V", bound=Hashable)
 
@@ -108,7 +108,8 @@ class Graph(Generic[V]):
         try:
             return self._adjacency[source][destination]
         except KeyError:
-            raise KeyError(f"edge {source!r} -> {destination!r} does not exist") from None
+            message = f"edge {source!r} -> {destination!r} does not exist"
+            raise KeyError(message) from None
 
     def neighbors(self, vertex: V) -> list[V]:
         """Return adjacent vertices in insertion order. O(degree(vertex))."""
