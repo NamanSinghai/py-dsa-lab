@@ -21,9 +21,9 @@ A hands-on Python laboratory for implementing data structures and algorithms fro
 | Doubly linked list | Head/tail with bidirectional links | Implemented |
 | Circular linked list | Tail reference with circular next links | Implemented |
 | Deque | Doubly-linked-node-backed | Implemented |
-| Circular-array queue | Dynamically resizing ring buffer | Implemented |
+| Circular-array queue | Dynamically resizing ring buffer | Implemented |\n\n### Trees and heaps\n\n| Structure | Implementation | Status |\n|---|---|---|\n| Binary tree | Explicit nodes; preorder, inorder, postorder, and level-order traversals | Implemented |\n| Binary search tree | Node-based; duplicate values ignored | Implemented |\n| AVL tree | Self-balancing BST with single and double rotations | Implemented |\n| Binary heap | Array-backed min-heap and max-heap | Implemented |\n| Priority queue | Min-priority queue backed by a binary heap | Implemented |
 
-Trees, hashing, graphs, and algorithms will follow in later milestones.
+Tree structures and heaps are now implemented. Hashing, graphs, and algorithms will follow in later milestones.
 
 ## Installation
 
@@ -45,7 +45,7 @@ On Windows PowerShell, activate the environment with:
 
 ```python
 from dsa.linear import (
-    CircularArrayQueue,
+    AVLTree,\n    BinaryHeap,\n    BinarySearchTree,\n    BinaryTree,\n    BinaryTreeNode,\n    PriorityQueue,\n    CircularArrayQueue,
     CircularLinkedList,
     Deque,
     DoublyLinkedList,
@@ -103,7 +103,7 @@ pytest
 - [x] Project packaging and initial linear structures
 - [x] Doubly and circular linked lists
 - [x] Deque and circular-array queue
-- [ ] Trees, heaps, and tries
+- [x] Binary trees, BSTs, AVL trees, heaps, and priority queues\n- [ ] Tries
 - [ ] Hash tables
 - [ ] Graph representations and traversals
 - [ ] Searching, sorting, and other algorithms
