@@ -33,7 +33,7 @@ A hands-on Python laboratory for implementing data structures and algorithms fro
 | Binary heap | Array-backed min-heap and max-heap | Implemented |
 | Priority queue | Min-priority queue backed by a binary heap | Implemented |
 
-Tree structures and heaps are implemented. Tries, hash tables, graphs, and algorithms are planned for later milestones.
+Tree structures and heaps are implemented. The first adjacency-list graph implementation, including BFS and DFS, is now available.
 
 ## Installation
 
@@ -117,6 +117,30 @@ avl = AVLTree[int]([30, 20, 10])
 print(avl.inorder())  # [10, 20, 30]
 ```
 
+### Graphs
+
+| Structure | Implementation | Status |
+|---|---|---|
+| Graph | Adjacency-list; directed/undirected; weighted/unweighted | Implemented |
+| Graph traversal | Breadth-first search (BFS) and depth-first search (DFS) | Implemented |
+
+```python
+from dsa.graphs import Graph
+
+graph = Graph[str](directed=False)
+graph.add_edge("A", "B")
+graph.add_edge("A", "C")
+graph.add_edge("B", "D")
+
+print(graph.bfs("A"))  # ["A", "B", "C", "D"]
+print(graph.dfs("A"))  # ["A", "B", "D", "C"]
+print(graph.has_path("A", "D"))  # True
+
+weighted = Graph[str](directed=True, weighted=True)
+weighted.add_edge("start", "finish", 3.5)
+print(weighted.get_edge_weight("start", "finish"))  # 3.5
+```
+
 ## Run tests
 
 ```bash
@@ -141,7 +165,7 @@ pytest
 - [x] Binary trees, BSTs, AVL trees, heaps, and priority queues
 - [ ] Tries
 - [ ] Hash tables
-- [ ] Graph representations and traversals
+- [x] Adjacency-list graphs, BFS, DFS, and reachability
 - [ ] Searching, sorting, and other algorithms
 - [ ] Benchmarks, diagrams, and expanded documentation
 
