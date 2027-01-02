@@ -155,15 +155,17 @@ class Graph(Generic[V]):
         Neighbors are visited in their insertion order.
         """
         self._require_vertex(start)
-        visited = {start}
+        visited: set[V] = set()
         result: list[V] = []
         stack = [start]
         while stack:
             vertex = stack.pop()
+            if vertex in visited:
+                continue
+            visited.add(vertex)
             result.append(vertex)
-            for neighbor in reversed(self.neighbors(vertex)):
+            for neighbor in reversed(self._adjacency[vertex]):
                 if neighbor not in visited:
-                    visited.add(neighbor)
                     stack.append(neighbor)
         return result
 
